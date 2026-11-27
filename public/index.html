@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Arrest Log</title>
+  <link rel="icon" href="/assets/pit.png" type="image/png">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img id="brand-logo" alt="" width="40" height="40">
+        <div class="brand-text">
+          <p class="kicker">Arrest Log</p>
+          <h1 id="brand-name"></h1>
+        </div>
+      </div>
+      <div id="agency-selector" class="agency-selector" role="radiogroup" aria-label="Agency"></div>
+    </header>
+
+    <main class="workspace">
+      <section class="pane pane-form" aria-label="Arrest form">
+        <form id="arrest-form" autocomplete="off">
+          <label class="field">
+            <span class="label">Arrestee</span>
+            <input id="arrestee" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Username">
+          </label>
+
+          <div class="field field-charges">
+            <div class="field-label-row">
+              <span class="label-group">
+                <label class="label" for="charge-search">Charges</label>
+                <span id="charge-count" class="count"></span>
+              </span>
+            </div>
+            <div class="charge-box">
+              <div class="charge-search">
+                <input id="charge-search" type="text" placeholder="Search by code or offense" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="charge-results">
+                <button id="charge-clear" class="icon-btn" type="button" hidden aria-label="Clear search">×</button>
+              </div>
+              <div id="selected-charges" class="chips" aria-label="Selected charges"></div>
+              <div id="charge-results" class="results" role="listbox" aria-multiselectable="true" aria-label="Legal charges"></div>
+            </div>
+          </div>
+
+          <label class="field field-description">
+            <span class="label">Description</span>
+            <textarea id="description" rows="3" placeholder="Circumstances of the arrest"></textarea>
+          </label>
+        </form>
+      </section>
+
+      <section class="pane pane-preview" aria-label="Discord markdown preview">
+        <div class="field-label-row">
+          <span class="label-group">
+            <h2 class="label">Markdown</h2>
+            <span class="live-tag">Live</span>
+          </span>
+          <p id="char-count" class="meta"></p>
+        </div>
+        <pre id="preview" class="preview" tabindex="0"></pre>
+        <div class="copy-bar">
+          <p id="copy-hint" class="copy-hint"></p>
+          <div class="copy-actions">
+            <button id="clear-form" class="clear-form" type="button">Clear form</button>
+            <button id="copy" class="primary" type="button" title="Copy Markdown (Ctrl+Enter)">Copy Markdown</button>
+          </div>
+        </div>
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      </section>
+    </main>
+    <footer class="credits">
+      <p>
+        Made with love by NukaSpide
+        <span class="credits-dot" aria-hidden="true">•</span>
+        Need a custom project? Join my development server here
+        <a href="https://discord.gg/sDVKY2ESGA" target="_blank" rel="noopener noreferrer">https://discord.gg/sDVKY2ESGA</a>
+      </p>
+      <a class="source-link" href="https://github.com/NukaSpider/ArrestLog" target="_blank" rel="noopener noreferrer">Source code</a>
+    </footer>
+  </div>
+  <noscript><p class="noscript">Arrest Log requires JavaScript.</p></noscript>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
