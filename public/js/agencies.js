@@ -31,6 +31,14 @@ export const agencies = [
     accent: "#ef6d68",
     discordFormat: "<:cang:1353168128611450940> CANG",
   },
+  {
+    id: "cjou",
+    name: "Concord Joint Operations Unit",
+    shortName: "CJOU",
+    logo: "/assets/cjou.png",
+    accent: "#0022d0",
+    discordFormat: "<:cjou:1576955953880760430> CJOU",
+  },
 ];
 
 export function agencyById(id) {
